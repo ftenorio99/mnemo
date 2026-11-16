@@ -1,0 +1,14 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Editores e sistema
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Temporários de testes
+tmp/
+*.log
