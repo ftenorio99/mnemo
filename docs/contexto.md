@@ -37,7 +37,7 @@ O formato atual é bom e deve ser aproveitado: um arquivo por fato, frontmatter 
 Combinados com o usuário em 2026-11-16, antes do PRD:
 
 1. **Sem aplicativo de terceiros.** Nada de servidor, banco ou binário externo como fonte da verdade. O motivo é não ficar preso a um fornecedor (ver §5.1).
-2. **Markdown em disco, versionado com git**, num repositório privado (`ftenorio99/memoria`). O git dá o histórico, a revisão e a sincronização entre máquinas.
+2. **Markdown em disco, versionado com git**, num repositório privado (`ftenorio99/mnemo`). O git dá o histórico, a revisão e a sincronização entre máquinas.
 3. **Memória curada, não capturada.** Só entra o que o agente ou o usuário decide registrar. Nunca a saída bruta de ferramentas, como o texto de uma issue lido com `gh`. Isso mantém a memória fora do canal que o [ADR 0008 da fábrica](https://github.com/ftenorio99/fabrica/blob/main/docs/adr/0008-texto-externo-fora-do-prompt.md) fechou (texto externo fora do prompt).
 4. **Índice curto, leitura sob demanda.** O agente carrega só o índice no início da sessão e abre cada memória quando ela for relevante (ver §5.2).
 5. **Funciona nas três CLIs** com o mesmo conteúdo e as mesmas instruções de uso.
@@ -93,7 +93,7 @@ O resumo do paper veio da leitura de cerca de 30% do texto original. As seções
 ## 6. Esboço do desenho (para discutir no PRD)
 
 ```
-memoria/                     ← este repositório (ferramenta)
+mnemo/                       ← este repositório (ferramenta)
   README.md
   AGENTS.md / CLAUDE.md      ← ver D3
   docs/                      ← prd, adr, este contexto
@@ -122,7 +122,7 @@ Os hooks do git da fábrica são **globais** (`core.hooksPath`, instalados pelo 
 
 | Opção | Prós | Contras |
 |---|---|---|
-| **a. Separar ferramenta e dados (recomendada).** A ferramenta (skill, instalador, docs) fica aqui e passa pelo fluxo normal da fábrica. As notas ficam num repositório próprio (ex.: `memoria-dados`) cujo branch padrão não se chama `main`/`master` (ex.: `notes`), com commit direto. | Não mexe na proteção da fábrica; o fluxo de PR continua valendo para o código; o histórico das notas fica limpo e separado. | Dois repositórios; o "commit direto" depende de o hook só olhar o nome do branch, o que precisa ser confirmado e documentado. |
+| **a. Separar ferramenta e dados (recomendada).** A ferramenta (skill, instalador, docs) fica aqui e passa pelo fluxo normal da fábrica. As notas ficam num repositório próprio (ex.: `mnemo-notes`) cujo branch padrão não se chama `main`/`master` (ex.: `notes`), com commit direto. | Não mexe na proteção da fábrica; o fluxo de PR continua valendo para o código; o histórico das notas fica limpo e separado. | Dois repositórios; o "commit direto" depende de o hook só olhar o nome do branch, o que precisa ser confirmado e documentado. |
 | b. Um repositório só, com exceção nos hooks para uma lista de repositórios | Um lugar só | Abre uma brecha na proteção da fábrica; exige um ADR no repositório `fabrica`. |
 | c. Cada gravação por PR | Revisão de cada memória | Atrito alto no uso diário; a memória deixa de ser registrada. |
 
@@ -146,7 +146,7 @@ A fábrica já registra lições (label `licao`, skill `/fabrica:licao`) no GitH
 
 ### D5. Como a VM do `sbx` lê e grava a memória
 
-A VM não enxerga `~/projetos/memoria` nem a pasta de dados do host.
+A VM não enxerga `~/projetos/mnemo` nem a pasta de dados do host.
 
 | Opção | Comentário |
 |---|---|
@@ -182,6 +182,6 @@ Sem LLM em segundo plano. **Recomendação:** a skill traz um modo "revisar mem�
 
 ## 10. Próximos passos
 
-1. `cd ~/projetos/memoria` e `/fabrica:setup` (labels, modo de isolamento e hooks).
+1. `cd ~/projetos/mnemo` e `/fabrica:setup` (labels, modo de isolamento e hooks).
 2. `/fabrica:prd`, usando este documento como contexto; a entrevista decide D1 a D7.
 3. `/fabrica:backlog` e o ciclo das issues.
