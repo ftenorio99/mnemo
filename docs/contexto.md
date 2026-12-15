@@ -1,6 +1,6 @@
 # Contexto: memória compartilhada entre projetos e CLIs
 
-Documento de partida para o `/fabrica:prd`. Ele reúne a pesquisa, os requisitos já combinados e as decisões em aberto, cada uma com opções e uma recomendação. **Não é o PRD:** as decisões são tomadas na entrevista do `/fabrica:prd`, que escreve o `docs/prd.md`.
+Documento de partida para o PRD. Ele reúne a pesquisa, os requisitos já combinados e as decisões em aberto, cada uma com opções e uma recomendação. **Não é o PRD:** as decisões são tomadas na conversa que escreve o `docs/prd.md`.
 
 Escrito em 2026-11-16, a partir de uma análise feita numa sessão do Claude Code em `~/projetos`.
 
@@ -42,7 +42,7 @@ Combinados com o usuário em 2026-11-16, antes do PRD:
 4. **Índice curto, leitura sob demanda.** O agente carrega só o índice no início da sessão e abre cada memória quando ela for relevante (ver §5.2).
 5. **Funciona nas três CLIs** com o mesmo conteúdo e as mesmas instruções de uso.
 6. **O instalador roda no host, pelo usuário.** O agente que implementa este projeto roda na VM do `sbx`, que não enxerga `~/.claude`, `~/.agents` nem `~/.gemini`. Por isso o agente desenvolve e testa o instalador com um `HOME` falso, e quem o aplica na máquina é o usuário. O instalador mostra o que vai mudar antes de mudar e é idempotente.
-7. **Implementado pela própria fábrica:** `/fabrica:setup`, `/fabrica:prd`, `/fabrica:backlog` e o ciclo de cada issue.
+7. **Implementado pela própria fábrica:** `/fabrica-cc:setup`, o PRD, `/fabrica-cc:backlog` e o ciclo de cada issue.
 
 ## 4. O que cada CLI lê hoje
 
@@ -118,7 +118,7 @@ Os nomes de pastas e arquivos ficam em inglês, pela regra de idioma do `CLAUDE.
 
 ### D1. Onde ficam as notas, diante da proteção da `main`
 
-Os hooks do git da fábrica são **globais** (`core.hooksPath`, instalados pelo `/fabrica:setup`) e recusam commit na `main`/`master` em todos os repositórios da máquina. Uma memória gravada várias vezes por dia esbarra nisso.
+Os hooks do git da fábrica são **globais** (`core.hooksPath`, instalados pela Fábrica anterior e conferidos pelo `/fabrica-cc:setup`) e recusam commit na `main`/`master` em todos os repositórios da máquina. Uma memória gravada várias vezes por dia esbarra nisso.
 
 | Opção | Prós | Contras |
 |---|---|---|
@@ -142,7 +142,7 @@ O OpenCode ignora o `CLAUDE.md` quando existe `AGENTS.md`, e o Antigravity nem l
 
 ### D4. Fronteira com as lições da fábrica
 
-A fábrica já registra lições (label `licao`, skill `/fabrica:licao`) no GitHub. **Recomendação:** a lição é sobre o processo da fábrica e continua no GitHub; a memória guarda fatos sobre o usuário e os projetos. A skill de memória não duplica lições: ela pode apontar para elas como referência.
+A fábrica já registra lições (label `licao`) no GitHub. **Recomendação:** a lição é sobre o processo da fábrica e continua no GitHub; a memória guarda fatos sobre o usuário e os projetos. A skill de memória não duplica lições: ela pode apontar para elas como referência.
 
 ### D5. Como a VM do `sbx` lê e grava a memória
 
@@ -182,6 +182,6 @@ Sem LLM em segundo plano. **Recomendação:** a skill traz um modo "revisar mem�
 
 ## 10. Próximos passos
 
-1. `cd ~/projetos/mnemo` e `/fabrica:setup` (labels, modo de isolamento e hooks).
-2. `/fabrica:prd`, usando este documento como contexto; a entrevista decide D1 a D7.
-3. `/fabrica:backlog` e o ciclo das issues.
+1. `cd ~/projetos/mnemo` e `/fabrica-cc:setup` (labels, ruleset e arquivos do projeto).
+2. O PRD, usando este documento como contexto; a conversa decide D1 a D7.
+3. `/fabrica-cc:backlog` e o ciclo das issues.

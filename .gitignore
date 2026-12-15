@@ -12,3 +12,6 @@
 # Temporários de testes
 tmp/
 *.log
+
+# worktrees do Claude Code
+.claude/worktrees/
