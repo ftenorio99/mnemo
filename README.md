@@ -10,11 +10,11 @@ Projeto em definição. Ainda não há código nem PRD. A pesquisa, os requisito
 
 ## Próximos passos
 
-O projeto é implementado pela [fábrica](https://github.com/ftenorio99/fabrica):
+O projeto é implementado pela [Fábrica nativa do Claude Code](https://github.com/ftenorio99/fabrica-claude-code), com o fluxo descrito no [`CLAUDE.md`](CLAUDE.md):
 
-1. `cd ~/projetos/mnemo` e `/fabrica:setup`.
-2. `/fabrica:prd`, que lê o `docs/contexto.md` e escreve o `docs/prd.md`.
-3. `/fabrica:backlog` e o ciclo de cada issue (triagem, spec, implementação, revisão e PR).
+1. `cd ~/projetos/mnemo` e `/fabrica-cc:setup` (labels, ruleset e arquivos do projeto).
+2. O PRD em `docs/prd.md`, escrito a partir do `docs/contexto.md`; a conversa decide D1 a D7.
+3. `/fabrica-cc:backlog` e o ciclo de cada issue (triagem, spec, implementação, revisão e PR).
 
 ## Como rodar
 
