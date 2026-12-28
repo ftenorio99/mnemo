@@ -1,5 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": { "deny": ["Read(~/.config/gh/hosts.yml)"] },
   "sandbox": {
     "credentials": {
       "files": [{ "path": "~/.config/gh/hosts.yml", "mode": "deny" }]
